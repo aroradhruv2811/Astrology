@@ -1,5 +1,5 @@
 /* Ask the Stars — zodiac data, horoscopes, moon phases,
-   Mercury retrograde, and the consultation form.
+   Mercury retrograde, the consultation form, and the review form.
    Readings are for reflection only. */
 
 "use strict";
@@ -559,6 +559,55 @@ function initConsultationForm() {
   renderMyQuestions();
 }
 
+/* ---------- Reviews (Netlify Forms) ---------- */
+
+function initReviewForm() {
+  const form = document.getElementById("review-form");
+  if (!form) return;
+  const nameInput = document.getElementById("r-name");
+  const textInput = document.getElementById("r-text");
+  const confirmation = document.getElementById("review-confirmation");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let ok = true;
+    ok = showFieldError(nameInput, document.getElementById("review-name-error"), !nameInput.value.trim()) && ok;
+    ok = showFieldError(textInput, document.getElementById("review-text-error"), !textInput.value.trim()) && ok;
+    if (!ok) {
+      const firstInvalid = form.querySelector("[aria-invalid='true']");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    const submitButton = form.querySelector("button[type='submit']");
+    const submitError = document.getElementById("review-submit-error");
+    submitError.hidden = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending…";
+
+    /* Reviews reach the site owner through Netlify Forms (the form is
+       detected from the static HTML at deploy time). They are published
+       on the page after a quick check — a static page cannot show them
+       automatically the moment they are sent. */
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (response) {
+      if (!response.ok || response.redirected) throw new Error("Submission failed");
+      confirmation.hidden = false;
+      confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
+      form.reset();
+    }).catch(function () {
+      submitError.hidden = false;
+      submitError.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).finally(function () {
+      submitButton.disabled = false;
+      submitButton.textContent = "Share my review";
+    });
+  });
+}
+
 /* ---------- Init (browser only) ---------- */
 
 if (typeof document !== "undefined") {
@@ -567,5 +616,6 @@ if (typeof document !== "undefined") {
   renderMoonPhases();
   renderMercury();
   initConsultationForm();
+  initReviewForm();
 }
 

@@ -51,6 +51,7 @@
         <a href="#ask">Consultation</a>
         <a href="#faq">FAQ</a>
         <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
       </nav>
     </div>
   </header>
@@ -484,6 +485,71 @@
           <p>
             You can meet me by phone, face to face here in Burlington, or in writing — whichever feels most comfortable to you. Begin with a question close to your heart, and let the stars speak. ✨
           </p>
+        </div>
+      </div>
+    </section>
+    <!-- Reviews -->
+    <section class="section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container narrow">
+        <h2 id="reviews-heading">Reviews</h2>
+        <p class="section-intro">What people say after a consultation.</p>
+
+        <div class="reviews-list" id="reviews-list">
+          <p class="reviews-empty">No reviews yet — be the first to share yours below.</p>
+        </div>
+
+        <form id="review-form" name="reviews" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="reviews" />
+          <p hidden>
+            <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
+          </p>
+          <div class="field">
+            <label for="r-name">Name</label>
+            <input type="text" id="r-name" name="name" autocomplete="name" placeholder="Your name" required />
+            <p class="field-error" id="review-name-error" hidden>Please enter your name.</p>
+          </div>
+
+          <fieldset class="field rating-field">
+            <legend>Your rating</legend>
+            <div class="stars-input">
+              <input type="radio" id="r-star-5" name="rating" value="5" checked />
+              <label for="r-star-5" title="5 stars">&#9733;</label>
+              <input type="radio" id="r-star-4" name="rating" value="4" />
+              <label for="r-star-4" title="4 stars">&#9733;</label>
+              <input type="radio" id="r-star-3" name="rating" value="3" />
+              <label for="r-star-3" title="3 stars">&#9733;</label>
+              <input type="radio" id="r-star-2" name="rating" value="2" />
+              <label for="r-star-2" title="2 stars">&#9733;</label>
+              <input type="radio" id="r-star-1" name="rating" value="1" />
+              <label for="r-star-1" title="1 star">&#9733;</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="r-service">Reading <span class="optional">(optional)</span></label>
+            <select id="r-service" name="service">
+              <option value="" selected>Prefer not to say</option>
+              <option value="Single Question">Single Question</option>
+              <option value="A Deeper Reading">A Deeper Reading</option>
+              <option value="Birth Chart Reading">Birth Chart Reading</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="r-text">Your review</label>
+            <textarea id="r-text" name="review" rows="4" required
+              placeholder="How was your consultation?"></textarea>
+            <p class="field-error" id="review-text-error" hidden>Please write a few words about your consultation.</p>
+          </div>
+
+          <button class="button button-gold" type="submit">Share my review</button>
+          <p class="field-error" id="review-submit-error" hidden>Sorry, your review could not be sent. Please check your connection and try again.</p>
+          <p class="form-note">Reviews are published after a quick check, so yours may take a day or two to appear on this page.</p>
+        </form>
+
+        <div class="confirmation" id="review-confirmation" hidden role="status">
+          <p><strong>Thank you — your review has been received.</strong></p>
+          <p>It will appear on this page after a quick check.</p>
         </div>
       </div>
     </section>
